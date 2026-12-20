@@ -82,7 +82,7 @@ function TreeCanvas({ data }: { data: FamilyData }) {
   const goHome = useCallback(
     (duration = 500) => {
       const { w, h } = size();
-      const zoom = w < 640 ? 0.5 : 0.6;
+      const zoom = w < 640 ? 0.8 : 0.6;
       const fitsVertically = layout.height * zoom <= h;
       void setCenter(
         layout.width / 2,
@@ -121,7 +121,7 @@ function TreeCanvas({ data }: { data: FamilyData }) {
   const goToGeneration = (index: number) => {
     const vp = getViewport();
     const { w } = size();
-    const zoom = Math.max(vp.zoom, 0.6);
+    const zoom = Math.max(vp.zoom, w < 640 ? 0.8 : 0.6);
     void setCenter((w / 2 - vp.x) / vp.zoom, layout.generations[index].y + CARD_HEIGHT / 2, {
       zoom,
       duration: 500,
@@ -134,7 +134,7 @@ function TreeCanvas({ data }: { data: FamilyData }) {
     void fitView({
       nodes: [...lineage].map((id) => ({ id })),
       padding: 0.15,
-      minZoom: 0.3,
+      minZoom: size().w < 640 ? 0.6 : 0.3,
       maxZoom: 0.9,
       duration: 600,
     });

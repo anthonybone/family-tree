@@ -254,7 +254,7 @@ function TreeCanvas({ data }: { data: FamilyData }) {
     <div className="flex h-dvh flex-col">
       <header className="z-30 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line bg-card/90 px-4 py-3 backdrop-blur md:px-8">
         <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink">The Whitlock Family</h1>
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink">The Boné Family</h1>
           <p className="text-xs text-muted">{data.people.length} people</p>
         </div>
         <div className="relative ml-auto w-full max-w-sm sm:w-80">

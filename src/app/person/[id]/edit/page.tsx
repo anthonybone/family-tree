@@ -22,7 +22,9 @@ export default async function EditPersonPage({ params, searchParams }: PageProps
     const p = byId.get(pid)!;
     return { id: pid, label: `${fullName(p)} (${lifespan(p)})` };
   };
-  const others = data.people.filter((p) => p.id !== id);
+  const others = data.people
+    .filter((p) => p.id !== id)
+    .sort((a, b) => a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName));
   const exclude = (ids: string[], ok: (pid: string) => boolean) =>
     others.filter((p) => !ids.includes(p.id) && ok(p.id)).map((p) => option(p.id));
 
